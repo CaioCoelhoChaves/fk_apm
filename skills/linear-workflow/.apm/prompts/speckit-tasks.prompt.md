@@ -1,6 +1,6 @@
-﻿---
+---
 name: "speckit-tasks"
-description: "Generate an actionable, dependency-ordered tasks.md from Spec Kit design artifacts, validate the plan, and autonomously advance the Linear card to Todo."
+description: "Generate an actionable, dependency-ordered tasks.md from Spec Kit design artifacts, validate the plan, render the Executive Briefing in chat, and directly advance the Linear card to Todo without final approval rite."
 compatibility: "Requires spec-kit project structure with .specify/ directory and linear-workflow CLI"
 metadata:
   author: "github-spec-kit + fk_apm"
@@ -127,30 +127,31 @@ Check if `.specify/extensions.yml` exists in the project root.
     To execute: `/{command}`
     ```
 
-## Linear Workflow Validation & Autonomous Transition to `Todo`
+## Linear Workflow Validation & Direct Execution (Advancing Card to `Todo`)
 
 > **Cross-Platform Python Execution**: Run `python .specify/scripts/python/setup_tasks.py --json` (or `python3`).
-
-> **NO CONSENT GATE**: `/speckit-tasks` operates with **100% autonomous execution**. Do **NOT** ask for interactive user confirmation (`ask_question` / `AskUserQuestion`) before committing `tasks.md` or advancing the Linear card. Developer review is centralized in the GitHub Draft PR.
 
 1. **Static Plan Validation Gate (`validate-plan`)**:
    Run `python skills/linear-workflow/scripts/linear_api.py validate-plan <CARD-ID>` (or `--issue-key <CARD-ID>`).
    Ensure that `valid: true`. If validation fails, fix missing sections or artifacts before proceeding.
 
-2. **Autonomous Advancement (`Planned` ➔ `Todo`)**:
+2. **Commit Draft PR, Pre-Render Executive Briefing & Direct Transition to `Todo`**:
    When a Linear issue is associated with this feature:
-   - Commit `tasks.md`: `git add specs/<feature>/tasks.md && git commit -m "docs(tasks): implementation tasks decomposition for <CARD-ID>"` and push: `git push origin <branch>`.
-   - Write the updated description (com **Título Revisado** e **Descrição Atualizada**) and the full 5-section Executive Briefing comment to UTF-8 temp files (`.tmp-todo-desc.md` and `.tmp-todo-comment.md`) and run:
-     ```bash
-     python skills/linear-workflow/scripts/linear_api.py update-issue "<issue-id>" \
-       --state "Todo" \
-       --title "<titulo-revisado>" \
-       --description-file ".tmp-todo-desc.md" \
-       --comment-file ".tmp-todo-comment.md"
-     ```
-   - Clean up temporary files.
-   - **Executive Report in Chat**: Output the Executive Briefing with total tasks count, impacted files checklist, and clickable links to the Draft PR and Linear card.
-   - Next step: `Próximo passo: /speckit-implement <CARD-ID>`
+   - Commit and push `tasks.md` to the Draft PR branch (`git commit -m "docs(tasks): task breakdown for <CARD-ID>"` and `git push origin <branch>`).
+   - **Pre-Render in Chat (Mandatory)**: Render directly in the chat message the full **Executive Briefing** containing:
+     - **Título Revisado** (Conventional Commits format)
+     - **Descrição Atualizada** (refined card description incorporating `spec.md`, `plan.md`, and `tasks.md`)
+     - Summary of the **5 Mandatory Sections**: `1. Diagnóstico e Contexto`, `2. Arquitetura da Solução & Desenho Técnico`, `3. Checklist de Arquivos Impactados`, `4. Estratégia de Testes`, `5. Plano Gitflow` + total tasks count in `tasks.md`, plus clickable links to the Draft PR and Linear card.
+   - **Direct Atomic Execution on Linear (File-First UTF-8 — Zero Final Approval Rite)**:
+     - Without calling any final confirmation question tool, write the updated description and the full 5-section Executive Briefing comment to UTF-8 temp files (`.tmp-todo-desc.md` and `.tmp-todo-comment.md`) and immediately run:
+       ```bash
+       python skills/linear-workflow/scripts/linear_api.py update-issue "<issue-id>" \
+         --state "Todo" \
+         --title "<titulo-revisado>" \
+         --description-file ".tmp-todo-desc.md" \
+         --comment-file ".tmp-todo-comment.md"
+       ```
+     - Clean up the temporary files after the command succeeds and orient the next step: `Próximo passo: /speckit-implement <CARD-ID>`.
 
 ## Completion Report
 
@@ -244,4 +245,3 @@ Every task MUST strictly follow this format:
 - [ ] tasks.md generated with all phases, task IDs, and file paths
 - [ ] Extension hooks dispatched or skipped according to the rules in Mandatory Post-Execution Hooks above
 - [ ] Completion reported to user with task count, story breakdown, and MVP scope
-

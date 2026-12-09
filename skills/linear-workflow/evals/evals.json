@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Vamos planejar o projeto Rent Easy: precisamos criar as tarefas de autenticação com biometria, listagem de imóveis e checkout de aluguel.",
-      "expected_output": "Identifica o projeto Rent Easy no Linear, classifica a label adequadamente (Front, Back, ou Feature/sem tag em projetos de tooling/skills), cria os cards de forma autônoma sem consent gate interativo no status Backlog (padrão; Todo apenas como exceção explícita) e reporta cada card criado ao usuário.",
+      "expected_output": "Identifica o projeto Rent Easy no Linear, classifica a label adequadamente (Front, Back, ou Feature/sem tag em projetos de tooling/skills), renderiza obrigatoriamente toda a tabela do card proposto no chat (Pre-Render), abre branch Gitflow + Draft PR no GitHub e cria diretamente o card no status Backlog (padrão; Todo apenas como exceção explícita) via --description-file sem rito de aprovação final, reportando o card criado ao usuário.",
       "files": []
     },
     {
