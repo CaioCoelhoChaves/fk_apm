@@ -45,7 +45,8 @@ With `fk_apm`:
 
 | Bundle | Description | Included Skills | Path |
 | :--- | :--- | :--- | :--- |
-| **`default`** | Default essential skill bundle with Linear MCP server | `skill-creator`, `skill-bundle-manager`, `git-workflow`, `linear-workflow`, `semver-changelog` | [`bundles/default/`](bundles/default/apm.yml) |
+| **`default`** | Default essential skill bundle | `skill-creator`, `skill-bundle-manager`, `git-workflow`, `semver-changelog` | [`bundles/default/`](bundles/default/apm.yml) |
+| **`linear-workflow`** | Standalone Linear & Spec Kit workflow bundle with Linear MCP server | `linear-workflow` | [`bundles/linear-workflow/`](bundles/linear-workflow/apm.yml) |
 | **`flutter`** | Complete Flutter development bundle | `flutter-widgets`, `flutter-navigation`, `flutter-testing`, `flutter-accessibility`, `flutter-internationalization` | [`bundles/flutter/`](bundles/flutter/apm.yml) |
 | **`spring-boot`** | Complete enterprise Spring Boot 3.x development bundle | `spring-boot-architecture`, `spring-boot-persistence`, `spring-boot-api-resilience`, `spring-boot-testing` | [`bundles/spring-boot/`](bundles/spring-boot/apm.yml) |
 
@@ -98,14 +99,18 @@ You can add the bundle either **automatically via the CLI** or **manually inside
 Running `apm install` with the bundle repository path will automatically resolve the skills, deploy them into your agent folders, and **record the dependency inside your project's `apm.yml` and `apm.lock.yaml`**:
 
 ```bash
-# Install the default bundle (skill-creator):
+# Install the default bundle (skill-creator, skill-bundle-manager, git-workflow, semver-changelog):
 apm install CaioCoelhoChaves/fk_apm/bundles/default
+
+# Install the standalone Linear & Spec Kit workflow bundle (linear-workflow + Linear MCP):
+apm install CaioCoelhoChaves/fk_apm/bundles/linear-workflow
 
 # Install the Flutter bundle (all 5 Flutter skills):
 apm install CaioCoelhoChaves/fk_apm/bundles/flutter
 
 # Or install from a local sibling directory (during local development):
 apm install ../fk_apm/bundles/default
+apm install ../fk_apm/bundles/linear-workflow
 apm install ../fk_apm/bundles/flutter
 ```
 
@@ -134,19 +139,24 @@ targets:
 # 2. Declare APM dependencies:
 dependencies:
   apm:
-    # Default bundle (skill-creator for creating and refining skills):
+    # Default bundle (skill-creator, skill-bundle-manager, git-workflow, semver-changelog):
     - CaioCoelhoChaves/fk_apm/bundles/default
+
+    # Standalone Linear & Spec Kit workflow bundle (linear-workflow + Linear MCP):
+    - CaioCoelhoChaves/fk_apm/bundles/linear-workflow
 
     # Complete Flutter bundle (widgets, navigation, testing, a11y, i18n):
     - CaioCoelhoChaves/fk_apm/bundles/flutter
 
     # Pin to a specific version or git branch:
     # - CaioCoelhoChaves/fk_apm/bundles/default#v0.1.0
+    # - CaioCoelhoChaves/fk_apm/bundles/linear-workflow#v0.1.0
     # - CaioCoelhoChaves/fk_apm/bundles/flutter#v0.1.0
     # - CaioCoelhoChaves/fk_apm/bundles/flutter#main
 
     # Or reference a local sibling path during monorepo / offline work:
     # - ../fk_apm/bundles/default
+    # - ../fk_apm/bundles/linear-workflow
     # - ../fk_apm/bundles/flutter
 
     # Or install a single individual skill instead of the full bundle:
@@ -226,7 +236,13 @@ fk_apm/
 │   ├── default/                       # 'default' bundle manifest & lockfile
 │   │   ├── apm.yml
 │   │   └── apm.lock.yaml
-│   └── flutter/                       # 'flutter' bundle manifest & lockfile
+│   ├── linear-workflow/               # 'linear-workflow' standalone bundle manifest & lockfile
+│   │   ├── apm.yml
+│   │   └── apm.lock.yaml
+│   ├── flutter/                       # 'flutter' bundle manifest & lockfile
+│   │   ├── apm.yml
+│   │   └── apm.lock.yaml
+│   └── spring-boot/                   # 'spring-boot' bundle manifest & lockfile
 │       ├── apm.yml
 │       └── apm.lock.yaml
 ├── skills/

@@ -7,15 +7,33 @@
   "plugins": [
     {
       "name": "default",
-      "description": "Default essential skill bundle containing skill-creator, skill-bundle-manager, and git-workflow",
+      "description": "Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, and semver-changelog",
       "version": "0.1.0",
       "source": "./bundles/default"
     },
     {
+      "name": "linear-workflow",
+      "description": "Standalone Linear & Spec Kit workflow bundle containing linear-workflow and the Linear MCP server",
+      "version": "0.1.0",
+      "source": "./bundles/linear-workflow"
+    },
+    {
       "name": "git-workflow",
-      "description": "Gitflow branching workflow and Conventional Commits 1.0.0 enforcement using GitHub Copilot CLI for commits and PRs",
+      "description": "Gitflow branching workflow and Conventional Commits 1.0.0 enforcement using GitHub CLI (gh) for PRs and git for commits",
       "version": "0.1.0",
       "source": "./skills/git-workflow"
+    },
+    {
+      "name": "linear-workflow-skill",
+      "description": "Official github/spec-kit (/speckit-*) Spec-Driven Development coupled with Linear issue tracking, dialogue-driven direct execution with mandatory chat Pre-Render (/speckit-specify, /speckit-plan, /speckit-tasks), batch 3-Stage Consent Gate (/speckit-taskstoissues), autonomous implementation (/speckit-implement) and PR review convergence (/speckit-converge), and Markdown sanitization",
+      "version": "0.1.0",
+      "source": "./skills/linear-workflow"
+    },
+    {
+      "name": "semver-changelog",
+      "description": "Automated Keep a Changelog 1.1.0 and Semantic Versioning 2.0.0 management across software lifecycles (Antigravity, OpenCode, Claude Code)",
+      "version": "0.1.0",
+      "source": "./skills/semver-changelog"
     },
     {
       "name": "skill-bundle-manager",
@@ -64,6 +82,36 @@
       "description": "Flutter internationalization (i18n) and localization (l10n) best practices with ARB files",
       "version": "0.1.0",
       "source": "./skills/flutter-internationalization"
+    },
+    {
+      "name": "spring-boot",
+      "description": "Complete enterprise Spring Boot 3.x development bundle containing architecture, persistence, API resilience, and testing skills",
+      "version": "0.1.0",
+      "source": "./bundles/spring-boot"
+    },
+    {
+      "name": "spring-boot-architecture",
+      "description": "Architectural governance, layered boundaries, ArchUnit tests, constructor injection, and rich anti-anemic domain modeling",
+      "version": "0.1.0",
+      "source": "./skills/spring-boot-architecture"
+    },
+    {
+      "name": "spring-boot-persistence",
+      "description": "High-performance persistence, sequential ULID primary keys, two-phase pagination, N+1 query resolution, and Liquibase migrations",
+      "version": "0.1.0",
+      "source": "./skills/spring-boot-persistence"
+    },
+    {
+      "name": "spring-boot-api-resilience",
+      "description": "REST API design with Java records, Bean Validation, RFC 7807 Problem Details error handling, and distributed resilience with X-Idempotency-Id",
+      "version": "0.1.0",
+      "source": "./skills/spring-boot-api-resilience"
+    },
+    {
+      "name": "spring-boot-testing",
+      "description": "Testing strategies, testing pyramid, domain tests, test slices (@WebMvcTest, @DataJpaTest), Testcontainers, and Actuator observability",
+      "version": "0.1.0",
+      "source": "./skills/spring-boot-testing"
     }
   ]
 }
