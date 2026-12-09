@@ -8,6 +8,13 @@ dependencies:
   source: local
   local_path: ./bundles/default
   declared_license: MIT
+- repo_url: _local/linear-workflow
+  name: linear-workflow
+  version: 0.1.0
+  package_type: apm_package
+  source: local
+  local_path: ./bundles/linear-workflow
+  declared_license: MIT
 - repo_url: _local/git-workflow
   name: git-workflow
   version: unknown
@@ -1172,4 +1179,4 @@ mcp_target_servers:
   antigravity:
   - linear
 mcp_config_provenance:
-  linear: default
+  linear: linear-workflow

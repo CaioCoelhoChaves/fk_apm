@@ -12,6 +12,7 @@ targets:
 dependencies:
   apm:
     - ./bundles/default
+    - ./bundles/linear-workflow
   mcp: []
 
 includes: auto
@@ -42,8 +43,13 @@ marketplace:
   # Packages and bundles cataloged in this repository
   packages:
     - name: default
-      description: Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, linear-workflow, and semver-changelog
+      description: Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, and semver-changelog
       source: ./bundles/default
+      version: 0.1.0
+
+    - name: linear-workflow
+      description: Standalone Linear & Spec Kit workflow bundle containing linear-workflow and the Linear MCP server
+      source: ./bundles/linear-workflow
       version: 0.1.0
 
     - name: git-workflow
@@ -51,7 +57,7 @@ marketplace:
       source: ./skills/git-workflow
       version: 0.1.0
 
-    - name: linear-workflow
+    - name: linear-workflow-skill
       description: Official github/spec-kit (/speckit-*) Spec-Driven Development coupled with Linear issue tracking, dialogue-driven direct execution with mandatory chat Pre-Render (/speckit-specify, /speckit-plan, /speckit-tasks), batch 3-Stage Consent Gate (/speckit-taskstoissues), autonomous implementation (/speckit-implement) and PR review convergence (/speckit-converge), and Markdown sanitization
       source: ./skills/linear-workflow
       version: 0.1.0

@@ -7,12 +7,6 @@ dependencies:
   package_type: claude_skill
   source: local
   local_path: ../../skills/git-workflow
-- repo_url: _local/linear-workflow
-  name: linear-workflow
-  version: unknown
-  package_type: claude_skill
-  source: local
-  local_path: ../../skills/linear-workflow
 - repo_url: _local/semver-changelog
   name: semver-changelog
   version: unknown
