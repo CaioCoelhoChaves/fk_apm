@@ -46,12 +46,12 @@ A standardized workflow for AI coding agents that integrates the official [`gith
 
 5. **Pre-Render Obrigatório, Execução Direta Orientada a Diálogo & Exceções de Consent Gate / Autonomia**:
    - **Execução Direta com Pre-Render Obrigatório (`/speckit-specify`, `/speckit-plan`, `/speckit-tasks`)**:
-     - **Pre-Render Obrigatório no Chat**: O agente prepara a spec/plan/tasks no workspace e renderiza integralmente no texto visível do chat a tabela completa de card proposto (em `/speckit-specify`) ou o **Executive Briefing** contendo **Título Revisado**, **Descrição Atualizada** e todas as **5 seções obrigatórias** (em `/speckit-plan` / `/speckit-tasks`).
-     - **Execução Direta (Sem Rito de Aprovação Final)**: Sem invocar `ask_question` / `AskUserQuestion` para confirmação final, executa imediatamente a criação/transição no Linear usando arquivos UTF-8 sanitizados com `--title`, `--description-file` e `--comment-file`, junto ao Draft PR (`gh pr create --draft --body-file` ou commit na branch). Ambiguidades críticas reais são tratadas em diálogo natural com o usuário antes de fechar o artefato.
-   - **3-Stage Consent Gate Preservado Exclusivamente para Lote (`/speckit-taskstoissues`)**:
-     - **Stage 1 (Pre-Render Gate — Zero Mutation)**: Renderiza a tabela completa de sub-cards no chat antes de qualquer pergunta ou mutação.
+     - **Pre-Render Obrigatório no Chat**: O agente prepara a spec/plan/tasks no workspace e renderiza integralmente no texto visível do chat a tabela completa de card proposto (em `/speckit-specify`) ou o **Executive Briefing** contendo **Título Revisado**, **Descrição Atualizada**, links clicáveis para o Draft PR e card no Linear, e todas as **5 seções obrigatórias** (em `/speckit-plan` / `/speckit-tasks`).
+     - **Execução Direta (Sem Rito de Aprovação Final)**: Sem invocar `ask_question` / `AskUserQuestion` para confirmação final, executa imediatamente a criação/transição no Linear usando arquivos UTF-8 sanitizados com `--title`, `--description-file` e `--comment-file`, junto ao Draft PR (`gh pr create --draft --body-file` ou commit na branch). A revisão assíncrona continua centralizada no GitHub Draft PR, e ambiguidades críticas reais são tratadas em diálogo natural com o usuário antes de fechar o artefato.
+   - **3-Stage Consent Gate Preservado Exclusivamente para Lote (`/speckit-taskstoissues`) e Cards Manuais (`/fk-new-manual-issue`)**:
+     - **Stage 1 (Pre-Render Gate — Zero Mutation)**: Renderiza a tabela completa de cards no chat antes de qualquer pergunta ou mutação.
      - **Stage 2 (Interactive Confirmation)**: Aciona `ask_question` / `AskUserQuestion` com resumo conciso e opções `["(Recommended) Sim, aprovar", "Editar..."]`.
-     - **Stage 3 (Execução Atômica via Arquivos UTF-8)**: Cria os sub-cards em `Backlog` via `--description-file`.
+     - **Stage 3 (Execução Atômica via Arquivos UTF-8)**: Cria os cards em `Backlog` via `--description-file`.
    - ⚠️ **Execução 100% Autônoma (`/speckit-implement` e `/speckit-converge`)**: Operam **100% autônomos sem rito de aprovação final** (diálogo natural apenas em ambiguidade genuinamente bloqueante em `spec.md` / `plan.md`).
 
 6. **Parent Project, Subproject & Tooling Component Labeling**:
@@ -71,6 +71,12 @@ A standardized workflow for AI coding agents that integrates the official [`gith
    - `python skills/linear-workflow/scripts/linear_api.py sync-boards [--team-id <UUID>] [--dry-run]`: Reconcilia times existentes, migra `Technical Analysis` para `Planned`, e alinha cores/posições.
    - `python skills/linear-workflow/scripts/linear_api.py setup-board --team-id <UUID> [--force]`: Provisiona os 6 estados canônicos (+ Canceled) de forma idempotente.
 
+10. **Cards Operacionais Manuais & Isolamento Total de Código (`/fk-new-manual-issue`)**:
+   - Destinado exclusivamente a demandas estritamente operacionais e humanas (registro em serviços, pagamentos, consoles de lojas de aplicativos, alinhamentos).
+   - Cria cards no Linear diretamente na coluna `Backlog` com a etiqueta `manual`.
+   - **Zero Git Mutations**: Proibição estrita de criar branches Git (`feat/*`), criar worktrees, alterar código ou abrir Pull Requests.
+   - Suporta criação individual e em lote via CLI (`--batch-file`). Opera sob o **3-Stage Consent Gate** com Pre-Render Gate tabular no chat.
+
 ---
 
 ## Official `/speckit-*` Lifecycle Commands Reference
@@ -79,7 +85,7 @@ A standardized workflow for AI coding agents that integrates the official [`gith
 | :--- | :--- | :--- | :--- | :--- |
 | **`/speckit-constitution`** | — | `.specify/memory/constitution.md` | — | Interativo / Governança |
 | **`/speckit-specify`** | `<descrição>` | `specs/<feature>/spec.md` | Cria card em **`Backlog`** + Draft PR | **Execução Direta + Pre-Render (Diálogo Natural)** |
-| **`/speckit-clarify`** | `<CARD-ID>` | `specs/<feature>/spec.md` | Sync de spec no Draft PR | Perguntas interativas |
+| **`/speckit-clarify`** | `<CARD-ID>` | `specs/<feature>/spec.md` | Sync de spec no Draft PR | **Sync `git pull --rebase` + Perguntas interativas** |
 | **`/speckit-plan`** | `<CARD-ID>` | `plan.md`, `research.md`, `data-model.md` | `Backlog` ➔ **`Planned`** | **Execução Direta + Pre-Render (Diálogo Natural)** |
 | **`/speckit-tasks`** | `<CARD-ID>` | `specs/<feature>/tasks.md` | `Planned` ➔ **`Todo`** | **Execução Direta + Pre-Render (Diálogo Natural)** |
 | **`/speckit-analyze`** | `[<CARD-ID>]` | Relatório de consistência | — | Auditoria estática read-only |
@@ -87,3 +93,4 @@ A standardized workflow for AI coding agents that integrates the official [`gith
 | **`/speckit-taskstoissues`**| `[<CARD-ID>]` | `tasks.md` ➔ Sub-cards | Cria sub-cards em **`Backlog`** | **3-Stage Consent Gate** |
 | **`/speckit-implement`** | `<CARD-ID>` | Executa `tasks.md` (`[X]`) | `Todo` ➔ **`In Progress`** ➔ **`In Review`** | **Autônomo (SEM Consent Gate)** |
 | **`/speckit-converge`** | `<CARD-ID>` | Fixes de review em `tasks.md` | `In Review` ➔ **`In Progress`** ➔ **`In Review`** | **Autônomo (SEM Consent Gate)** |
+| **`/fk-new-manual-issue`** | `[<descrição>]` | — | Cria card(s) em **`Backlog`** com tag `manual` | **3-Stage Consent Gate** (Zero Git / Zero PR) |

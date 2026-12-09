@@ -9,7 +9,7 @@ This reference details the official 6-stage lifecycle state progression, rules f
 ```mermaid
 stateDiagram-v2
     [*] --> Backlog: /speckit-specify (Pre-Render + Execução Direta + Draft PR Criado)
-    Backlog --> Backlog: /speckit-clarify <CARD-ID> (Sync spec.md no Draft PR)
+    Backlog --> Backlog: /speckit-clarify <CARD-ID> (Sync remoto via git pull rebase)
     Backlog --> Planned: /speckit-plan <CARD-ID> (Pre-Render + Execução Direta)
     Planned --> Todo: /speckit-tasks <CARD-ID> + validate-plan (Pre-Render + Execução Direta)
     Todo --> In_Progress: /speckit-implement <CARD-ID> (Autônomo)

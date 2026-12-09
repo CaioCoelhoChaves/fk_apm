@@ -131,19 +131,17 @@ Check if `.specify/extensions.yml` exists in the project root.
 
 > **Cross-Platform Python Execution**: Run `python .specify/scripts/python/setup_tasks.py --json` (or `python3`).
 
-After generating `tasks.md` in `FEATURE_DIR`:
-
-1. **Deterministic Plan & Tasks Validation**:
-   - Run `python skills/linear-workflow/scripts/linear_api.py validate-plan` (or `--issue-key "<issue-key>"`).
-   - Verify that `valid` is `true` (all 5 mandatory sections exist in `plan.md`, impacted files are valid, and `tasks.md` has actionable `- [ ] T001 ...` items).
+1. **Static Plan Validation Gate (`validate-plan`)**:
+   Run `python skills/linear-workflow/scripts/linear_api.py validate-plan <CARD-ID>` (or `--issue-key <CARD-ID>`).
+   Ensure that `valid: true`. If validation fails, fix missing sections or artifacts before proceeding.
 
 2. **Commit Draft PR, Pre-Render Executive Briefing & Direct Transition to `Todo`**:
    When a Linear issue is associated with this feature:
-   - Commit and push `tasks.md` to the Draft PR branch (`git commit -m "docs(tasks): task breakdown for <CARD-ID>"` and `git push`).
+   - Commit and push `tasks.md` to the Draft PR branch (`git commit -m "docs(tasks): task breakdown for <CARD-ID>"` and `git push origin <branch>`).
    - **Pre-Render in Chat (Mandatory)**: Render directly in the chat message the full **Executive Briefing** containing:
      - **Título Revisado** (Conventional Commits format)
      - **Descrição Atualizada** (refined card description incorporating `spec.md`, `plan.md`, and `tasks.md`)
-     - Summary of the **5 Mandatory Sections**: `1. Diagnóstico e Contexto`, `2. Arquitetura da Solução & Desenho Técnico`, `3. Checklist de Arquivos Impactados`, `4. Estratégia de Testes`, `5. Plano Gitflow` + total tasks count in `tasks.md`.
+     - Summary of the **5 Mandatory Sections**: `1. Diagnóstico e Contexto`, `2. Arquitetura da Solução & Desenho Técnico`, `3. Checklist de Arquivos Impactados`, `4. Estratégia de Testes`, `5. Plano Gitflow` + total tasks count in `tasks.md`, plus clickable links to the Draft PR and Linear card.
    - **Direct Atomic Execution on Linear (File-First UTF-8 — Zero Final Approval Rite)**:
      - Without calling any final confirmation question tool, write the updated description and the full 5-section Executive Briefing comment to UTF-8 temp files (`.tmp-todo-desc.md` and `.tmp-todo-comment.md`) and immediately run:
        ```bash

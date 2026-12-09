@@ -103,6 +103,7 @@ In `fk_apm` projects using `linear-workflow`, `/speckit-taskstoissues` converts 
        --label "<label>" \
        --description-file ".tmp-task-issue.md"
      ```
+   - Clean up temporary files and render a Markdown summary table of created cards in the chat output with clickable Linear links.
 
 ## Post-Execution Checks
 

@@ -126,8 +126,8 @@ When `/speckit-plan` is executed for a Linear issue (`FAL-XX` or any `<TEAM>-<NU
    - `## 5. Plano Gitflow`: Target branch `<type>/<issue-key>-<slug>` and base branch (`develop` or `main`).
 
 3. **Pre-Render Executive Briefing & Direct Transition to `Planned`**:
-   - Commit the generated plan artifacts (`plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`) to the Draft PR: `git commit -m "docs(plan): technical plan and architecture for <CARD-ID>"` and `git push`.
-   - **Pre-Render in Chat (Mandatory)**: Output in chat the full **Executive Briefing** containing **Título Revisado**, **Descrição Atualizada**, and the 5 mandatory architectural sections.
+   - Commit the generated plan artifacts (`plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`) to the Draft PR: `git commit -m "docs(plan): technical plan and architecture for <CARD-ID>"` and `git push origin <branch>`.
+   - **Pre-Render in Chat (Mandatory)**: Output in chat the full **Executive Briefing** containing **Título Revisado**, **Descrição Atualizada**, the 5 mandatory architectural sections, and clickable links to the Draft PR and Linear issue.
    - **Direct Execution (Zero Final Approval Rite)**: Without invoking any final confirmation question tool, write the updated description and Executive Briefing comment to UTF-8 temporary files and immediately advance the Linear card from `Backlog` ➔ **`Planned`**:
      ```bash
      python skills/linear-workflow/scripts/linear_api.py update-issue "<issue-id>" \

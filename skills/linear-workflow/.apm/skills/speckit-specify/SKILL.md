@@ -303,7 +303,7 @@ When `/speckit-specify` is used to specify a new feature or create a Linear card
        --label "<label>" \
        --description-file ".tmp-linear-desc.md"
      ```
-  6. Clean up temporary files and orient the developer with the next steps:
+  6. Clean up temporary files, output clickable links to the Draft PR and Linear card, and orient the developer with the next steps:
      `Próximo passo: /speckit-clarify <CARD-ID> ou /speckit-plan <CARD-ID>`
 
 ## Completion Report
