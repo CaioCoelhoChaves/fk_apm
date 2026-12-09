@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [0.1.0] - 2026-12-09
+
+### Added
 - Autonomia total no ciclo de vida do Spec Kit (/speckit-specify, /speckit-plan, /speckit-tasks, /speckit-taskstoissues) sem bloqueios de Consent Gate no chat (FAL-60)
 - Sincronização remota via git pull --rebase no /speckit-clarify para absorver alterações e revisões feitas diretamente no GitHub (FAL-60)
 - Elevação da Constituição do repositório para a versão 1.2.0 ratificando esteira contínua e salvaguarda manual estrita de Done (FAL-60)
@@ -33,8 +47,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tornar /fk-develop autônomo sem Consent Gate, iniciando imediatamente em In Progress e avançando para In Review ao abrir o PR (FAL-29)
 - Padronizar criação de cards em Backlog por padrão no /fk-new-issue e linear-workflow, permitindo Todo apenas como exceção explícita (FAL-33)
 
-### Deprecated
-
 ### Removed
 - Eliminar prompts síncronos de confirmação (ask_question / AskUserQuestion) entre as fases de especificação e planejamento (FAL-60)
 - Expurgar completamente referências e menções legadas aos comandos /fk-* em prompts, instruções, documentação e templates (FAL-58)
@@ -46,3 +58,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Implementar bloqueio estrito na CLI linear_api.py impedindo transições automatizadas para o estado Done, reservando o fechamento exclusivamente para desenvolvedores humanos após merge do PR (FAL-58)
+
+[Unreleased]: https://github.com/CaioCoelhoChaves/fk_apm/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/CaioCoelhoChaves/fk_apm/releases/tag/v0.1.0
