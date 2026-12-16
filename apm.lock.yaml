@@ -40,7 +40,7 @@ dependencies:
   name: linear-workflow
   version: unknown
   depth: 2
-  resolved_by: _local/default
+  resolved_by: _local/linear-workflow
   package_type: claude_skill
   deployed_files:
   - .agents/rules/linear-lifecycle-commands.md
@@ -148,7 +148,7 @@ dependencies:
     .agents/skills/speckit-taskstoissues/SKILL.md: sha256:cbcd16dd2aaea3acea7ab5afc3efd76de3f1d7892d9bc8b01915dc988e65e460
   source: local
   local_path: ../../skills/linear-workflow
-  declaring_parent: ./bundles/default
+  declaring_parent: ./bundles/linear-workflow
   anchored_local_path: skills/linear-workflow
 - repo_url: _local/semver-changelog
   name: semver-changelog
@@ -257,6 +257,31 @@ dependencies:
   local_path: ../../skills/skill-creator
   declaring_parent: ./bundles/default
   anchored_local_path: skills/skill-creator
+- repo_url: _local/software-design-techniques
+  name: software-design-techniques
+  version: unknown
+  depth: 2
+  resolved_by: _local/default
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/software-design-techniques
+  - .agents/skills/software-design-techniques/SKILL.md
+  - .agents/skills/software-design-techniques/evals/evals.json
+  - .agents/skills/software-design-techniques/references/01-clean-code-refactoring-metrics.md
+  - .agents/skills/software-design-techniques/references/02-strategic-ddd-architecture.md
+  - .agents/skills/software-design-techniques/references/03-tactical-ddd-domain-modeling.md
+  - .agents/skills/software-design-techniques/references/04-design-patterns-apis-evolution.md
+  deployed_file_hashes:
+    .agents/skills/software-design-techniques/SKILL.md: sha256:92694aaf539cbf0d305908bdc28bdf1df60587d6dbdad22ef48a291f24553893
+    .agents/skills/software-design-techniques/evals/evals.json: sha256:394c0aa258dc97f9290ea11b824a5e24f3b5ea8ea5d5bac40c36f1e1b6a96cf7
+    .agents/skills/software-design-techniques/references/01-clean-code-refactoring-metrics.md: sha256:978e3bb0c8f04f06be82685b80d9f1b1e88507c984ddfe156e72acc11a5e180d
+    .agents/skills/software-design-techniques/references/02-strategic-ddd-architecture.md: sha256:2395665e76a12969b1c2b4a4dfa0ef1a1247ab7a33c749f26ca1071bfed7a998
+    .agents/skills/software-design-techniques/references/03-tactical-ddd-domain-modeling.md: sha256:5d5e8557227e1f7351e31372428a3b8692e144f49ad28dbdefe15ffb44e0323a
+    .agents/skills/software-design-techniques/references/04-design-patterns-apis-evolution.md: sha256:3b0c24b1314905b8512ae89309987d3e1f0526d258d471f446c3886777af0332
+  source: local
+  local_path: ../../skills/software-design-techniques
+  declaring_parent: ./bundles/default
+  anchored_local_path: skills/software-design-techniques
 deployments:
 - kind: project-relative
   target: antigravity
@@ -978,6 +1003,69 @@ deployments:
   - local:skills/skill-creator
   active_owner: local:skills/skill-creator
   content_hash: sha256:3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/software-design-techniques
+  runtime: null
+  scope: project
+  owners:
+  - local:skills/software-design-techniques
+  active_owner: local:skills/software-design-techniques
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/software-design-techniques/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - local:skills/software-design-techniques
+  active_owner: local:skills/software-design-techniques
+  content_hash: sha256:92694aaf539cbf0d305908bdc28bdf1df60587d6dbdad22ef48a291f24553893
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/software-design-techniques/evals/evals.json
+  runtime: null
+  scope: project
+  owners:
+  - local:skills/software-design-techniques
+  active_owner: local:skills/software-design-techniques
+  content_hash: sha256:394c0aa258dc97f9290ea11b824a5e24f3b5ea8ea5d5bac40c36f1e1b6a96cf7
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/software-design-techniques/references/01-clean-code-refactoring-metrics.md
+  runtime: null
+  scope: project
+  owners:
+  - local:skills/software-design-techniques
+  active_owner: local:skills/software-design-techniques
+  content_hash: sha256:978e3bb0c8f04f06be82685b80d9f1b1e88507c984ddfe156e72acc11a5e180d
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/software-design-techniques/references/02-strategic-ddd-architecture.md
+  runtime: null
+  scope: project
+  owners:
+  - local:skills/software-design-techniques
+  active_owner: local:skills/software-design-techniques
+  content_hash: sha256:2395665e76a12969b1c2b4a4dfa0ef1a1247ab7a33c749f26ca1071bfed7a998
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/software-design-techniques/references/03-tactical-ddd-domain-modeling.md
+  runtime: null
+  scope: project
+  owners:
+  - local:skills/software-design-techniques
+  active_owner: local:skills/software-design-techniques
+  content_hash: sha256:5d5e8557227e1f7351e31372428a3b8692e144f49ad28dbdefe15ffb44e0323a
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/software-design-techniques/references/04-design-patterns-apis-evolution.md
+  runtime: null
+  scope: project
+  owners:
+  - local:skills/software-design-techniques
+  active_owner: local:skills/software-design-techniques
+  content_hash: sha256:3b0c24b1314905b8512ae89309987d3e1f0526d258d471f446c3886777af0332
 - kind: project-relative
   target: antigravity
   value: .agents/skills/speckit-analyze

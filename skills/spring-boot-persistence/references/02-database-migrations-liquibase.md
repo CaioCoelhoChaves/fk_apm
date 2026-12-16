@@ -7,6 +7,7 @@
 - [4. Master Changelog Structure](#4-master-changelog-structure)
 - [5. Canonical Changeset Examples](#5-canonical-changeset-examples)
 - [6. Rollbacks & Multi-DBMS Support](#6-rollbacks--multi-dbms-support)
+- [7. Extensible Schemas, JSON Columns & Zero-Downtime Evolution](#7-extensible-schemas-json-columns--zero-downtime-evolution)
 
 ---
 
@@ -154,3 +155,31 @@ Master changelog inclusion pattern:
 
 Always specify `<rollback>` blocks so CI/CD pipelines can revert failed deployments automatically via `mvn liquibase:rollback`.
 By using generic types like `CHAR(36)`, `VARCHAR(255)`, `NUMBER(18, 2)`, and `TIMESTAMP`, Liquibase automatically translates types cleanly across H2 (in-memory test), PostgreSQL, and Oracle (enterprise production).
+
+---
+
+## 7. Extensible Schemas, JSON Columns & Zero-Downtime Evolution
+
+### Never Apply YAGNI to Database Schemas
+Production schemas hold live, messy data and often must support **two versions of the application running concurrently** during rolling deployments. Always design schemas with backward-compatible evolution in mind (add nullable columns first, backfill, avoid destructive drops during active rollouts).
+
+### Extensible Schema Strategies (JSON vs. Extension Tables)
+When modeling polymorphic or evolving attributes (e.g., discount configuration parameters), weigh:
+- **JSON / JSONB Column** (`@JdbcTypeCode(SqlTypes.JSON)` in Hibernate 6, backed by a Java `sealed interface` with Jackson polymorphism): ideal when schemas evolve frequently and querying happens by Aggregate ID.
+- **Extension Tables (`@Inheritance(strategy = InheritanceType.JOINED)` / optional FK tables)**: ideal when relational integrity, foreign keys, and SQL filtering on subtype columns are required.
+- Avoid **EAV (Entity-Attribute-Value)** tables in OLTP paths due to poor performance and lack of type integrity.
+
+### Bulk Data Updates with `<loadUpdateData>`
+Use Liquibase `<loadUpdateData>` with CSV files for deterministic reference/backfill updates keyed by primary key:
+
+```xml
+<changeSet id="20261006123000" author="caio">
+    <loadUpdateData tableName="pacote"
+                    file="20261006-pacotes-desconto-lote.csv"
+                    relativeToChangelogFile="true"
+                    primaryKey="id"/>
+</changeSet>
+```
+
+### Big-O Query Health: Composite Indexes
+Add explicit composite indexes (`<createIndex>`) whenever domain queries filter across multiple columns (e.g., `(cliente_id, pacote_id, momento_compra)`) to avoid $O(n)$ sequential table scans and guarantee $O(\log n)$ index lookups.

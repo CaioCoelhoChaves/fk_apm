@@ -8,8 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Adicionar skill agnóstica de linguagem `software-design-techniques` (ESW-009: Clean Code, DDD Estratégico e Tático, governança de APIs/schemas, padrões de projeto e arquitetura evolutiva) ao bundle `default`
 
 ### Changed
+- Evoluir as 4 skills do bundle `spring-boot` (`spring-boot-architecture`, `spring-boot-persistence`, `spring-boot-api-resilience` e `spring-boot-testing`) para alinhar com ESW-009 (Spring Modulith, Onion/Hexagonal, Tactical DDD, OpenAPI Delegate, MapStruct, Transactional Outbox, Envers, Toxiproxy, Mailpit e Pact)
 
 ### Deprecated
 

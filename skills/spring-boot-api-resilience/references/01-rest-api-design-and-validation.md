@@ -7,6 +7,9 @@
 - [4. RFC 7807: Problem Details for HTTP APIs](#4-rfc-7807-problem-details-for-http-apis)
 - [5. Canonical Global Exception Handler](#5-canonical-global-exception-handler)
 - [6. Pagination Headers & CORS Configuration](#6-pagination-headers--cors-configuration)
+- [7. Contract-First APIs (OpenAPI Generator Delegate), Versioning & Postel's Law](#7-contract-first-apis-openapi-generator-delegate-versioning--postels-law)
+- [8. Zero-Boilerplate DTO Mapping with MapStruct](#8-zero-boilerplate-dto-mapping-with-mapstruct)
+- [9. Mapping Typed Domain Exceptions to RFC 7807](#9-mapping-typed-domain-exceptions-to-rfc-7807)
 
 ---
 
@@ -192,3 +195,57 @@ public class WebConfig implements WebMvcConfigurer {
     }
 }
 ```
+
+---
+
+## 7. Contract-First APIs (OpenAPI Generator Delegate), Versioning & Postel's Law
+
+### Contract-First with OpenAPI Generator Delegate Pattern
+Author the OpenAPI 3 specification first (`src/main/resources/openapi.yaml`) and configure `openapi-generator-maven-plugin` (`spring` generator) with `<delegatePattern>true</delegatePattern>`:
+- The plugin generates the `@RestController`, Swagger annotations, and DTO records under `target/generated-sources/openapi`.
+- Your `infrastructure.controller` class implements only the `*ApiDelegate` interface as a `@Component`, delegating directly to the Application Service and MapStruct mapper without polluting domain or service classes with HTTP annotations.
+
+### Versioning & Postel's Law
+- **North-South Default:** Use URL path versioning (`/api/v1/...`, `/api/v2/...`) for public REST APIs.
+- **Breaking Changes (Require New Version):** Adding required request fields, renaming/removing request or response fields, changing field types, or altering semantics/auth.
+- **Non-Breaking Changes (Same Version):** Adding optional request fields/query params, adding new response fields (when consumers obey **Postel's Law** by ignoring unknown fields), enriching RFC 7807 `detail`, and bug fixes preserving schema.
+- **Deprecation:** Mark old versions deprecated (`Deprecation` / `Sunset` headers), run versions concurrently during the contract window, monitor traffic, and remove after the **sunset date**.
+
+---
+
+## 8. Zero-Boilerplate DTO Mapping with MapStruct
+
+Configure `mapstruct` + `mapstruct-processor` in `pom.xml` (`annotationProcessorPaths` alongside Lombok if used) and define Spring-managed mappers in `infrastructure.mapper`:
+
+```java
+@Mapper(componentModel = "spring")
+public interface CompraMapper {
+    @Mapping(target = "reservaVooIda", source = "reservaVooIda.eticket")
+    @Mapping(target = "dataIda", source = "periodoViagem.inicio")
+    @Mapping(target = "email", source = "cliente.email.endereco")
+    CompraDto toDto(ContratacaoState state);
+}
+```
+
+- **Enum Safety:** Never silently swallow unmapped enum constants with `@ValueMapping(target = MappingConstants.NULL, source = MappingConstants.ANY_REMAINING)` unless explicitly intended—let MapStruct fail the build on missing enum mappings so **Shotgun Surgery** bugs are caught at compile time.
+
+---
+
+## 9. Mapping Typed Domain Exceptions to RFC 7807
+
+Keep `@RestControllerAdvice` clean and decoupled from exception message wording by adding explicit `@ExceptionHandler` methods per domain failure type:
+
+```java
+@ExceptionHandler(PacoteIndisponivelException.class)
+public ProblemDetail handlePacoteIndisponivel(PacoteIndisponivelException ex) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+            HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage()
+    );
+    problem.setType(URI.create("https://api.empresa.com.br/errors/pacote-indisponivel"));
+    problem.setTitle("Pacote Indisponível");
+    problem.setProperty("timestamp", Instant.now());
+    return problem;
+}
+```
+
+Never branch inside `@ExceptionHandler` using `ex.getMessage().contains(...)`.

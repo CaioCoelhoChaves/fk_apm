@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "default",
-      "description": "Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, and semver-changelog",
+      "description": "Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, semver-changelog, and software-design-techniques",
       "version": "0.1.0",
       "source": "./bundles/default"
     },
@@ -48,6 +48,12 @@
       "source": "./skills/skill-creator"
     },
     {
+      "name": "software-design-techniques",
+      "description": "Language-agnostic pragmatic software design, Clean Code, Strategic & Tactical DDD, API/schema governance, and evolutionary architecture",
+      "version": "0.1.0",
+      "source": "./skills/software-design-techniques"
+    },
+    {
       "name": "flutter",
       "description": "Complete Flutter development bundle containing widgets, navigation, testing, accessibility, and internationalization skills",
       "version": "0.1.0",
@@ -85,31 +91,31 @@
     },
     {
       "name": "spring-boot",
-      "description": "Complete enterprise Spring Boot 3.x development bundle containing architecture, persistence, API resilience, and testing skills",
+      "description": "Complete enterprise Spring Boot 3.x development bundle containing Modular Monolith/DDD architecture, persistence, Contract-First API/Outbox resilience, and testing skills",
       "version": "0.1.0",
       "source": "./bundles/spring-boot"
     },
     {
       "name": "spring-boot-architecture",
-      "description": "Architectural governance, layered boundaries, ArchUnit tests, constructor injection, and rich anti-anemic domain modeling",
+      "description": "Spring Modulith, Onion/Hexagonal architecture, Tactical DDD (record VOs, Typed IDs, State VOs, sealed types, ACL), constructor injection, and ArchUnit/jMolecules governance",
       "version": "0.1.0",
       "source": "./skills/spring-boot-architecture"
     },
     {
       "name": "spring-boot-persistence",
-      "description": "High-performance persistence, sequential ULID primary keys, two-phase pagination, N+1 query resolution, and Liquibase migrations",
+      "description": "High-performance JPA/Hibernate 6 persistence, ULID keys, two-phase pagination, @Embeddable VOs & AttributeConverters, Envers temporal CQRS, L2 caching, @DomainEvents, and Liquibase",
       "version": "0.1.0",
       "source": "./skills/spring-boot-persistence"
     },
     {
       "name": "spring-boot-api-resilience",
-      "description": "REST API design with Java records, Bean Validation, RFC 7807 Problem Details error handling, and distributed resilience with X-Idempotency-Id",
+      "description": "Contract-First REST (OpenAPI Generator Delegate), MapStruct, RFC 7807 Problem Details, X-Idempotency-Id, Sagas/Watchdog, AsyncAPI, and Spring Modulith Transactional Outbox",
       "version": "0.1.0",
       "source": "./skills/spring-boot-api-resilience"
     },
     {
       "name": "spring-boot-testing",
-      "description": "Testing strategies, testing pyramid, domain tests, test slices (@WebMvcTest, @DataJpaTest), Testcontainers, and Actuator observability",
+      "description": "Testing pyramid, POJO domain tests, @WebMvcTest/@DataJpaTest, @ApplicationModuleTest, Testcontainers, Toxiproxy fault injection, Mailpit, Pact contract tests, and Actuator",
       "version": "0.1.0",
       "source": "./skills/spring-boot-testing"
     }

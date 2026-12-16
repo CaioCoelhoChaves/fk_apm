@@ -77,7 +77,29 @@ A production-grade Spring Boot backend includes the following baseline dependenc
         <java.version>17</java.version>
         <ulid-creator.version>5.2.0</ulid-creator.version>
         <archunit.version>1.2.1</archunit.version>
+        <spring-modulith.version>1.2.4</spring-modulith.version>
+        <jmolecules.version>2023.1.4</jmolecules.version>
+        <mapstruct.version>1.5.5.Final</mapstruct.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.modulith</groupId>
+                <artifactId>spring-modulith-bom</artifactId>
+                <version>${spring-modulith.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.jmolecules</groupId>
+                <artifactId>jmolecules-bom</artifactId>
+                <version>${jmolecules.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <!-- 1. Web & REST -->
@@ -142,10 +164,35 @@ A production-grade Spring Boot backend includes the following baseline dependenc
             <scope>runtime</scope>
         </dependency>
 
-        <!-- 10. Test Ecosystem -->
+        <!-- 10. Modular Monolith, DDD Annotations & Mapping -->
+        <dependency>
+            <groupId>org.springframework.modulith</groupId>
+            <artifactId>spring-modulith-starter-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jmolecules</groupId>
+            <artifactId>jmolecules-ddd</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>${mapstruct.version}</version>
+        </dependency>
+
+        <!-- 11. Test Ecosystem -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.modulith</groupId>
+            <artifactId>spring-modulith-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jmolecules.integrations</groupId>
+            <artifactId>jmolecules-archunit</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -171,37 +218,47 @@ A production-grade Spring Boot backend includes the following baseline dependenc
 
 ## 4. Project Structure Standard
 
-Organize packages cleanly by layer or by feature with strict boundaries:
+Organize Core Bounded Contexts as isolated **Spring Modulith** modules using **Onion/Hexagonal Architecture** (avoiding a single flat `service/` bucket). *(Pure Generic/Supporting CRUD modules may pragmatically use a simpler layered package layout.)*
 
-```
+```text
 src/
 ├── main/
 │   ├── java/br/com/empresa/rental/
-│   │   ├── Application.java               # Main entrypoint
-│   │   ├── config/                        # Security, WebMvc, JpaConfig, Jackson
-│   │   ├── controller/                    # REST endpoints (@RestController)
-│   │   ├── dto/                           # Request & Response Records
-│   │   │   ├── request/
-│   │   │   └── response/
-│   │   ├── domain/                        # Entities, Enums, Value Objects, Identifiers
-│   │   │   ├── package-info.java          # Global Hibernate identifier generator declarations
-│   │   │   └── UlidGenerator.java         # Monotonic ULID Hibernate generator
-│   │   ├── repository/                    # Spring Data JPA Repositories
-│   │   └── service/                       # Business logic & Transactions (@Service)
+│   │   ├── Application.java                       # Main entrypoint
+│   │   ├── common/                                # @ApplicationModule(type = Type.OPEN) shared technical VOs/annotations
+│   │   └── <boundedcontext>/                      # e.g., core, pagamento, hotelaria
+│   │       ├── package-info.java                  # Module boundary & allowedDependencies
+│   │       ├── domain/
+│   │       │   ├── model/                         # Aggregate Roots, Entities, record VOs, Typed IDs, State VOs, sealed types
+│   │       │   ├── factory/                       # Complex Aggregate Factories
+│   │       │   ├── service/                       # Stateless Domain Services (pure business policies)
+│   │       │   ├── repository/                    # Domain Repository contracts (Aggregate Roots only)
+│   │       │   ├── event/                         # Domain Events
+│   │       │   └── exception/                     # Explicit Ubiquitous Language domain exceptions
+│   │       ├── application/
+│   │       │   ├── service/                       # Application Services (use-case orchestration & @Transactional)
+│   │       │   └── ports/                         # Outbound Ports (EmailService, GatewayPagamentoPort, etc.)
+│   │       └── infrastructure/
+│   │           ├── adapters/                      # Outbound Adapters & ACLs (Stripe, partner APIs, Mailer)
+│   │           ├── persistence/                   # Spring Data JPA repos, Hibernate converters, ULID generator
+│   │           ├── controller/                    # REST endpoints / OpenAPI delegates & RFC 7807 advice
+│   │           ├── mapper/                        # MapStruct mappers
+│   │           └── config/                        # Security, WebMvc, JpaConfig, @ConfigurationProperties
 │   └── resources/
-│       ├── application.properties         # Base configuration
-│       ├── application-dev.properties     # Dev overrides (H2 console, debug logs)
-│       ├── application-prod.properties    # Production (Hikari pool, credentials)
+│       ├── application.properties                 # Base configuration
+│       ├── application-dev.properties             # Dev overrides (H2 console, debug logs)
+│       ├── application-prod.properties            # Production (Hikari pool, credentials)
 │       └── db/changelog/
-│           └── db.changelog-master.xml    # Liquibase master migration file
+│           └── db.changelog-master.xml            # Liquibase master migration file
 └── test/
     ├── java/br/com/empresa/rental/
-    │   ├── ApplicationArchUnitTest.java   # ArchUnit architectural verification
-    │   ├── controller/                    # @WebMvcTest slice tests
-    │   ├── service/                       # Unit tests with Mockito
-    │   └── repository/                    # @DataJpaTest slice tests
+    │   ├── ApplicationArchUnitTest.java           # ArchUnit, jMolecules & Spring Modulith verification
+    │   ├── <boundedcontext>/
+    │   │   ├── domain/                            # Pure POJO unit tests (~1ms)
+    │   │   ├── infrastructure/controller/         # @WebMvcTest slice tests
+    │   │   └── infrastructure/persistence/        # @DataJpaTest slice tests
     └── resources/
-        └── application-test.properties    # Test configuration
+        └── application-test.properties            # Test configuration
 ```
 
 ---

@@ -7,6 +7,10 @@
 - [4. Inheritance Mapping Strategies](#4-inheritance-mapping-strategies)
 - [5. The N+1 Query Problem & In-Memory Pagination Pitfall](#5-the-n1-query-problem--in-memory-pagination-pitfall)
 - [6. High-Performance Two-Phase Pagination Pattern](#6-high-performance-two-phase-pagination-pattern)
+- [7. Value Object Mapping (@Embeddable & AttributeConverter)](#7-value-object-mapping-embeddable--attributeconverter)
+- [8. DDD Repositories vs. Spring Data JPA & Query Tuning](#8-ddd-repositories-vs-spring-data-jpa--query-tuning)
+- [9. Hibernate L2 Cache by Read Volatility & Spring Data Auditing](#9-hibernate-l2-cache-by-read-volatility--spring-data-auditing)
+- [10. Spring Data @DomainEvents & Temporal CQRS with Hibernate Envers](#10-spring-data-domainevents--temporal-cqrs-with-hibernate-envers)
 
 ---
 
@@ -236,3 +240,104 @@ public class PacoteService {
 - Exactly 2 queries executed.
 - Zero in-memory pagination warnings.
 - Predictable query performance regardless of dataset size.
+
+---
+
+## 7. Value Object Mapping (`@Embeddable` & `AttributeConverter`)
+
+### Flattening Cohesive VOs to Cure Over-Normalization
+Breaking composite concepts (`Endereco`, `Periodo`, `DadosVoo`) into separate tables creates excessive `JOIN`s, multi-table deadlocks, and slow writes. Embed immutable Java `record`s directly in the Aggregate table using `@Embeddable`, `@Embedded`, and nested dot notation for `@AttributeOverride`:
+
+```java
+@Embeddable
+public record DadosVoo(String numero, LocalTime horario) {}
+
+@Embeddable
+public record ReservaVoo(String eticket, String assento, LocalDateTime horarioEmbarque, @Embedded DadosVoo dadosVoo) {}
+
+// Inside Aggregate Root Contratacao:
+@Embedded
+@AttributeOverride(name = "eticket", column = @Column(name = "ETICKET_RESERVA_IDA"))
+@AttributeOverride(name = "assento", column = @Column(name = "ASSENTO_RESERVA_IDA"))
+@AttributeOverride(name = "horarioEmbarque", column = @Column(name = "HORARIO_EMBARQUE_RESERVA_IDA"))
+@AttributeOverride(name = "dadosVoo.numero", column = @Column(name = "NUMERO_VOO_RESERVA_IDA"))
+@AttributeOverride(name = "dadosVoo.horario", column = @Column(name = "HORARIO_VOO_RESERVA_IDA"))
+private ReservaVoo reservaVooIda;
+```
+
+### `AttributeConverter` for Standard & Third-Party VO Libraries
+When a VO comes from the JDK or a battle-tested library (`java.time.Period`, Google `libphonenumber`, JSR-354 `Moneta` + `hypersistence-utils`), annotate an `AttributeConverter` with `@Converter(autoApply = true)`:
+
+```java
+@Converter(autoApply = true)
+public class PeriodToDaysConverter implements AttributeConverter<Period, Integer> {
+    @Override
+    public Integer convertToDatabaseColumn(Period period) {
+        return period == null ? null : period.getDays();
+    }
+
+    @Override
+    public Period convertToEntityAttribute(Integer days) {
+        return days == null ? null : Period.ofDays(days);
+    }
+}
+```
+
+---
+
+## 8. DDD Repositories vs. Spring Data JPA & Query Tuning
+
+- **Aggregate Roots Only:** Expose Spring Data repositories **only for Aggregate Roots**—never for child entities inside an Aggregate.
+- **Ubiquitous Language Queries:** Name custom `@Query` methods after domain concepts (e.g., `countContratacoesElegiveisApos(...)`) rather than leaking ad-hoc persistence criteria across services.
+- **Fetch Tuning:** Inspect Hibernate SQL logs on core transactions (`SELECT` count and `JOIN` count). Use `JOIN FETCH` or `@EntityGraph` selectively for mandatory Aggregate internals so loading a Root restores all invariants without N+1 queries.
+
+---
+
+## 9. Hibernate L2 Cache by Read Volatility & Spring Data Auditing
+
+### Second-Level (L2) Cache by Volatility Taxonomy
+Classify Aggregates by change frequency. Low-volatility Aggregates (`Localidade`, `Parceiro`, `Pacote`) benefit substantially from a local L2 cache (e.g., **Caffeine** via JCache), while high-volatility transactional Aggregates (`Contratacao`, `Pedido`) should not rely on aggressive L2 caching:
+
+```java
+@Entity
+@Cacheable
+@org.hibernate.annotations.Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+public class Pacote { ... }
+```
+
+### Spring Data Auditing (`@Embedded DadosAuditoria`)
+Enable `@EnableJpaAuditing` and encapsulate audit fields in a reusable `@Embeddable` VO:
+
+```java
+@Embeddable
+public class DadosAuditoria {
+    @CreatedDate
+    @Column(name = "CRIADO_EM", nullable = false, updatable = false)
+    private Instant criadoEm;
+
+    @LastModifiedDate
+    @Column(name = "ATUALIZADO_EM", nullable = false)
+    private Instant atualizadoEm;
+}
+```
+
+---
+
+## 10. Spring Data `@DomainEvents` & Temporal CQRS with Hibernate Envers
+
+### Publishing Domain Events from Aggregate Roots
+Keep side effects (notifications, audit projections) decoupled from business commands using Spring Data's `AbstractAggregateRoot` or `@DomainEvents` + `@AfterDomainEventPublication`:
+
+```java
+public class Contratacao extends AbstractAggregateRoot<Contratacao> {
+    public void confirmarPagamento() {
+        this.status = StatusContratacao.PAGA;
+        registerEvent(new PagamentoConfirmadoEvent(this.id, this.clienteId));
+    }
+}
+```
+
+### Temporal Queries / CQRS Read Model with Hibernate Envers
+When reporting requires reading historical Aggregate states at a specific timestamp (where transactional DDD Aggregates fall short), add `hibernate-envers` and annotate target entities with `@Audited`:
+- Envers automatically records revisions (`REVINFO` + `<TABLE>_AUD`) inside the same transaction.
+- Query historical snapshots cleanly through `AuditReaderFactory.get(entityManager).find(Pacote.class, id, revisionDate)` inside a read-only Query/Reporting module (CQRS without needing Event Sourcing upfront).

@@ -8,6 +8,8 @@
 - [5. Commutativity & Out-of-Order Execution](#5-commutativity--out-of-order-execution)
 - [6. Saga Pattern & Compensating Actions](#6-saga-pattern--compensating-actions)
 - [7. The Watchdog Pattern](#7-the-watchdog-pattern)
+- [8. Solving Dual Writes: Spring Modulith Transactional Outbox & AsyncAPI](#8-solving-dual-writes-spring-modulith-transactional-outbox--asyncapi)
+- [9. Incremental Extraction with Strangler Fig](#9-incremental-extraction-with-strangler-fig)
 
 ---
 
@@ -173,3 +175,49 @@ public class SagaWatchdog {
     }
 }
 ```
+
+---
+
+## 8. Solving Dual Writes: Spring Modulith Transactional Outbox & AsyncAPI
+
+### The Dual-Write Problem
+Saving an entity to PostgreSQL and calling `kafkaTemplate.send(...)` inside the same business method is unsafe: if the DB commit succeeds and Kafka fails (or vice versa), state and events diverge. Modern brokers (Kafka, SQS, RabbitMQ) do not support distributed 2PC transactions.
+
+### Spring Modulith Transactional Outbox
+Use `spring-modulith-starter-jpa` + `spring-modulith-events-kafka` so Spring Modulith automatically stores published events in an `event_publication` outbox table **in the same local ACID transaction**, then relays them reliably after commit:
+
+```java
+// 1. AsyncAPI-governed Integration Event (Published Language record)
+@Externalized("agencia.contratacoes.confirmadas.v1::#{#this.contratacaoId()}")
+public record ContratacaoConfirmadaIntegrationEvent(UUID contratacaoId, UUID clienteId, Instant confirmadaEm) {}
+
+// 2. Module listener translating internal Domain Event -> Integration Event
+@Component
+public class ContratacaoIntegrationPublisher {
+
+    private final ApplicationEventPublisher events;
+
+    public ContratacaoIntegrationPublisher(ApplicationEventPublisher events) {
+        this.events = events;
+    }
+
+    @ApplicationModuleListener
+    void on(PagamentoConfirmadoDomainEvent event) {
+        events.publishEvent(new ContratacaoConfirmadaIntegrationEvent(
+                event.contratacaoId().id(), event.clienteId().id(), Instant.now()
+        ));
+    }
+}
+```
+
+- **AsyncAPI Contract-First:** Document integration event schemas, channels, and versions in `asyncapi.yaml` (optionally generating Java records with **Modelina**), replacing brittle *Shared Kernels* across contexts/services.
+- **Consumer Idempotency:** Because outbox delivery guarantees *at-least-once* semantics, consumers must be idempotent (keyed by event/transaction ID).
+
+---
+
+## 9. Incremental Extraction with Strangler Fig
+
+When a Bounded Context outgrows the Modular Monolith (due to independent scaling or resource contention), extract it incrementally without a risky big-bang rewrite:
+1. Place an API Gateway or reverse proxy (e.g., **Nginx**, Spring Cloud Gateway) in front of the monolith.
+2. Deploy the extracted Spring Boot microservice (e.g., `relatorios-service`) feeding from Integration Events via the Transactional Outbox.
+3. Route targeted paths (e.g., `location /v1/relatorios { proxy_pass http://relatorios-service; }`) to the new service while all other traffic stays on the monolith until migration completes.

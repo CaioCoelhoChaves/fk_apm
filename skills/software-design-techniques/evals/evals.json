@@ -1,0 +1,86 @@
+{
+  "skill_name": "software-design-techniques",
+  "evals": [
+    {
+      "id": 1,
+      "name": "typescript-vo-and-aggregate-refactoring",
+      "prompt": "Temos um serviço TypeScript legado de e-commerce (`OrderService`) onde `Order` e `Customer` são modelos anêmicos com getters/setters públicos, preços representados como `number`, descontos como `number` (ambíguo entre % e valor fixo), e-mail como `string`, e `Order` guarda uma referência direta ao objeto `Customer`. Além disso, o `OrderService` captura erros genéricos fazendo `if (err.message.includes('limit'))` para retornar HTTP 422 e não existem testes de regressão ainda. Refatore esse design aplicando os conceitos de ESW-009 em TypeScript.",
+      "expected_output": "Plano e código TypeScript com testes de regressão/caracterização antes da refatoração, aplicação da heurística de 5 perguntas para criar Value Objects imutáveis e auto-validáveis (Money, Percentage, Email, OrderId, CustomerId), Aggregate Root Order protegendo invariantes, referência entre agregados por Typed ID VO, extração de try/catch e erros explícitos tipados (Result/sealed union) sem parseamento de mensagens de exceção.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Establishes regression or characterization tests before refactoring existing behavior"
+        },
+        {
+          "text": "Applies the 5-question VO heuristic to replace primitives with immutable, self-validating Value Objects (e.g., Money, Percentage/Discount, Email)"
+        },
+        {
+          "text": "Replaces direct cross-aggregate object reference with a Typed ID Value Object (e.g., CustomerId) and protects invariants inside the Order Aggregate Root"
+        },
+        {
+          "text": "Eliminates exception message string parsing in favor of explicit typed domain errors or Result unions and extracts try/catch blocks"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "python-acl-and-bounded-context",
+      "prompt": "Em nosso sistema Python (monólito modular), precisamos integrar duas transportadoras externas que usam termos e formatos incompatíveis para 'Rastreio' e 'Localizador' (uma usa códigos de 12 caracteres alfanuméricos, outra usa tokens base64 de 17 caracteres e payloads completamente diferentes dos nossos). Hoje há um `if/elif` crescente direto no `ShippingApplicationService` importando os SDKs das transportadoras e vazando modelos externos para o domínio. Como devemos arquitetar essa integração seguindo ESW-009?",
+      "expected_output": "Identificação de polissemia e separação de Bounded Contexts com Context Mapping via Anti-Corruption Layer (ACL), definição de Port no domínio/aplicação e Adapters na infraestrutura, uso de Chain of Responsibility (handlers por transportadora) para cumprir OCP, e configuração de salvaguarda arquitetural automatizada (como import-linter) impedindo que tipos externos ou infraestrutura vazem para o domínio.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Identifies polysemy and defines explicit Bounded Context boundaries with Context Mapping recommending an Anti-Corruption Layer (ACL)"
+        },
+        {
+          "text": "Isolates external carrier SDKs/payloads behind a Domain/Application Port implemented by Infrastructure Adapters"
+        },
+        {
+          "text": "Replaces growing conditional dispatch with Chain of Responsibility handlers complying with Open/Closed Principle (OCP)"
+        },
+        {
+          "text": "Recommends automated architectural fitness checks (e.g., import-linter) to prevent domain-to-infrastructure or external-model leaks"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "dart-flutter-shotgun-surgery-extension-objects",
+      "prompt": "Em um app/pacote Dart, toda vez que adicionamos uma nova regra de desconto (fixo, antecipação, lote por histórico de compras, fidelidade), precisamos editar 7 arquivos diferentes (enum, mapper, switch gigante de cálculo, DTO, camada de serviço, validação de null em vários pontos). Como eliminar esse Shotgun Surgery e as checagens repetitivas de null em Dart usando os padrões de ESW-009?",
+      "expected_output": "Refatoração em Dart usando sealed class para hierarquia fechada de descontos, Null Object (e.g., NoDiscount) para eliminar checagens repetitivas de null, Context Object segregado via Interface Segregation Principle (Extension Objects / capability interfaces) e Factory/Provider para acesso a histórico sem acoplar o domínio a repositórios, além de Domain Events se houver efeitos colaterais desacoplados.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Diagnoses Shotgun Surgery and replaces scattered type switches with polymorphic sealed classes and exhaustive matching"
+        },
+        {
+          "text": "Applies the Null Object pattern (e.g., NoDiscount) to eliminate repetitive null checks"
+        },
+        {
+          "text": "Uses a Context Object decomposed via Interface Segregation / Extension Objects and a Provider/Factory abstraction so discount policies remain decoupled from infrastructure"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "go-microservices-cqrs-outbox-decision",
+      "prompt": "Nosso sistema em Go é um monólito modular com um único time de 5 devs. Querem extrair o módulo de Relatórios (consultas temporais e históricos pesados sobre pacotes e pedidos) para um microsserviço separado porque as queries DDD atuais nos agregados estão lentas e com muitos JOINs. Também sugeriram publicar eventos no Kafka logo após o `db.Commit()` no serviço principal. Avalie essa decisão e proponha a arquitetura correta segundo ESW-009.",
+      "expected_output": "Análise crítica baseada em Monolith First e critérios de quando NÃO adotar microsserviços (ou se houver contenção de recursos, como extrair via Strangler Fig), aplicação de CQRS gradual (separando modelo de leitura/relatórios sem exigir Event Sourcing), mitigação de Over-Normalization/Big-O com índices e VOs embutidos, uso de Integration Events versionados (AsyncAPI) em vez de Shared Kernel, e padrão Transactional Outbox para resolver o problema de escrita dupla (Dual Writes).",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Evaluates Modular Monolith vs. Microservices objectively (distinguishing code/query shape issues from resource-contention isolation needs)"
+        },
+        {
+          "text": "Recommends CQRS to separate heavy read/reporting queries from transactional DDD Aggregate write models without requiring Event Sourcing upfront"
+        },
+        {
+          "text": "Identifies the Dual-Write problem between DB commit and Kafka publish and prescribes the Transactional Outbox pattern"
+        },
+        {
+          "text": "Specifies versioned Integration Events (Published Language / AsyncAPI) instead of Shared Kernel and mentions Strangler Fig if service extraction is warranted"
+        }
+      ]
+    }
+  ]
+}
