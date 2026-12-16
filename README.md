@@ -45,10 +45,10 @@ With `fk_apm`:
 
 | Bundle | Description | Included Skills | Path |
 | :--- | :--- | :--- | :--- |
-| **`default`** | Default essential skill bundle | `skill-creator`, `skill-bundle-manager`, `git-workflow`, `semver-changelog` | [`bundles/default/`](bundles/default/apm.yml) |
+| **`default`** | Default essential skill bundle | `skill-creator`, `skill-bundle-manager`, `git-workflow`, `semver-changelog`, `software-design-techniques` | [`bundles/default/`](bundles/default/apm.yml) |
 | **`linear-workflow`** | Standalone Linear & Spec Kit workflow bundle with Linear MCP server | `linear-workflow` | [`bundles/linear-workflow/`](bundles/linear-workflow/apm.yml) |
 | **`flutter`** | Complete Flutter development bundle | `flutter-widgets`, `flutter-navigation`, `flutter-testing`, `flutter-accessibility`, `flutter-internationalization` | [`bundles/flutter/`](bundles/flutter/apm.yml) |
-| **`spring-boot`** | Complete enterprise Spring Boot 3.x development bundle | `spring-boot-architecture`, `spring-boot-persistence`, `spring-boot-api-resilience`, `spring-boot-testing` | [`bundles/spring-boot/`](bundles/spring-boot/apm.yml) |
+| **`spring-boot`** | Complete enterprise Spring Boot 3.x bundle (Modular Monolith/DDD, persistence, Contract-First API/Outbox, testing) | `spring-boot-architecture`, `spring-boot-persistence`, `spring-boot-api-resilience`, `spring-boot-testing` | [`bundles/spring-boot/`](bundles/spring-boot/apm.yml) |
 
 ### Individual Skills
 
@@ -59,15 +59,16 @@ With `fk_apm`:
 | **`semver-changelog`** | Automated Keep a Changelog 1.1.0 & SemVer 2.0.0 management, zero-config bootstrap, and interactive release bumps | `Read`, `Glob`, `Grep`, `Bash` | [`skills/semver-changelog/`](skills/semver-changelog/SKILL.md) |
 | **`skill-bundle-manager`** | Add, register, and configure new AI skills and bundles in fk_apm without missing README or bundle lockfiles | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/skill-bundle-manager/`](skills/skill-bundle-manager/SKILL.md) |
 | **`skill-creator`** | Create, edit, evaluate, and iteratively optimize AI agent skills with benchmarks | Standard Agent Tools | [`skills/skill-creator/`](skills/skill-creator/SKILL.md) |
+| **`software-design-techniques`** | Language-agnostic pragmatic software design, Clean Code, Strategic & Tactical DDD, API/schema governance, and evolutionary architecture | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/software-design-techniques/`](skills/software-design-techniques/SKILL.md) |
 | **`flutter-widgets`** | Architecture rules for `Page`, `PageSection`, `CoreComponent`, and `PageComponent` using `ViewState` | `Read`, `Glob`, `Grep` | [`skills/flutter-widgets/`](skills/flutter-widgets/SKILL.md) |
 | **`flutter-navigation`** | GoRouter & GoRouterBuilder routing, path/query parameters, redirects, and testing | `Read`, `Glob`, `Grep` | [`skills/flutter-navigation/`](skills/flutter-navigation/SKILL.md) |
 | **`flutter-testing`** | Unit, widget, and golden file testing standards with `mocktail` and `bloc_test` | `Read`, `Glob`, `Grep` | [`skills/flutter-testing/`](skills/flutter-testing/SKILL.md) |
 | **`flutter-accessibility`** | WCAG 2.1 (A, AA, AAA) auditing, semantics, touch target minimums, and contrast | `Read`, `Glob`, `Grep` | [`skills/flutter-accessibility/`](skills/flutter-accessibility/SKILL.md) |
 | **`flutter-internationalization`** | Flutter i18n & l10n best practices with ARB single-source-of-truth and RTL support | `Read`, `Glob`, `Grep` | [`skills/flutter-internationalization/`](skills/flutter-internationalization/SKILL.md) |
-| **`spring-boot-architecture`** | Architectural governance, layered boundaries, ArchUnit tests, constructor injection, and rich domain modeling | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/spring-boot-architecture/`](skills/spring-boot-architecture/SKILL.md) |
-| **`spring-boot-persistence`** | High-performance persistence, sequential ULID primary keys, two-phase pagination, and Liquibase migrations | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/spring-boot-persistence/`](skills/spring-boot-persistence/SKILL.md) |
-| **`spring-boot-api-resilience`** | REST API design with Java records, Bean Validation, RFC 7807 Problem Details, and distributed resilience with `X-Idempotency-Id` | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/spring-boot-api-resilience/`](skills/spring-boot-api-resilience/SKILL.md) |
-| **`spring-boot-testing`** | Testing pyramid, domain tests, test slices (`@WebMvcTest`, `@DataJpaTest`), Testcontainers, and Actuator observability | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/spring-boot-testing/`](skills/spring-boot-testing/SKILL.md) |
+| **`spring-boot-architecture`** | Spring Modulith, Onion/Hexagonal boundaries, Tactical DDD (`record` VOs, Typed IDs, State VOs, `sealed` types, ACL), constructor injection, and ArchUnit/jMolecules governance | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/spring-boot-architecture/`](skills/spring-boot-architecture/SKILL.md) |
+| **`spring-boot-persistence`** | JPA/Hibernate 6 persistence, ULID keys, two-phase pagination, `@Embeddable` VOs & `AttributeConverter`s, Envers temporal CQRS, L2 cache, `@DomainEvents`, and Liquibase | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/spring-boot-persistence/`](skills/spring-boot-persistence/SKILL.md) |
+| **`spring-boot-api-resilience`** | Contract-First REST (OpenAPI Generator Delegate), MapStruct, RFC 7807 Problem Details, `X-Idempotency-Id`, Sagas/Watchdog, AsyncAPI, and Spring Modulith Outbox | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/spring-boot-api-resilience/`](skills/spring-boot-api-resilience/SKILL.md) |
+| **`spring-boot-testing`** | Testing pyramid, POJO domain tests, `@WebMvcTest`/`@DataJpaTest`, `@ApplicationModuleTest`, Testcontainers, Toxiproxy, Mailpit, Pact contract tests, and Actuator | `Read`, `Glob`, `Grep`, `Write`, `Edit`, `Bash` | [`skills/spring-boot-testing/`](skills/spring-boot-testing/SKILL.md) |
 
 
 ---
@@ -99,7 +100,7 @@ You can add the bundle either **automatically via the CLI** or **manually inside
 Running `apm install` with the bundle repository path will automatically resolve the skills, deploy them into your agent folders, and **record the dependency inside your project's `apm.yml` and `apm.lock.yaml`**:
 
 ```bash
-# Install the default bundle (skill-creator, skill-bundle-manager, git-workflow, semver-changelog):
+# Install the default bundle (skill-creator, skill-bundle-manager, git-workflow, semver-changelog, software-design-techniques):
 apm install CaioCoelhoChaves/fk_apm/bundles/default
 
 # Install the standalone Linear & Spec Kit workflow bundle (linear-workflow + Linear MCP):
@@ -139,7 +140,7 @@ targets:
 # 2. Declare APM dependencies:
 dependencies:
   apm:
-    # Default bundle (skill-creator, skill-bundle-manager, git-workflow, semver-changelog):
+    # Default bundle (skill-creator, skill-bundle-manager, git-workflow, semver-changelog, software-design-techniques):
     - CaioCoelhoChaves/fk_apm/bundles/default
 
     # Standalone Linear & Spec Kit workflow bundle (linear-workflow + Linear MCP):
@@ -255,7 +256,8 @@ fk_apm/
 │   ├── git-workflow/                  # Gitflow & Conventional Commits via GitHub CLI (gh)
 │   ├── linear-workflow/               # Linear issue lifecycle, Front/Back subproject tagging & task sync
 │   ├── skill-bundle-manager/          # Repository skill & bundle registration manager
-│   └── skill-creator/                 # AI skill authoring & benchmarking
+│   ├── skill-creator/                 # AI skill authoring & benchmarking
+│   └── software-design-techniques/    # Language-agnostic DDD, Clean Code & evolutionary architecture
 ├── .gitignore                         # Configured for APM caches & build artifacts
 ├── apm.yml                            # Primary APM manifest & marketplace catalog
 ├── apm.lock.yaml                      # Root lockfile

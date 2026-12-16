@@ -1,6 +1,6 @@
 name: default
 version: 0.1.0
-description: Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, and semver-changelog
+description: Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, semver-changelog, and software-design-techniques
 author: Caio Coelho Chaves
 license: MIT
 
@@ -10,4 +10,5 @@ dependencies:
     - ../../skills/skill-bundle-manager
     - ../../skills/git-workflow
     - ../../skills/semver-changelog
+    - ../../skills/software-design-techniques
   mcp: []

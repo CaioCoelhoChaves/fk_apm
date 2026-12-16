@@ -7,6 +7,10 @@
 - [4. Rich Enums & State Management](#4-rich-enums--state-management)
 - [5. Polymorphism Over Conditional Cascades](#5-polymorphism-over-conditional-cascades)
 - [6. Canonical Example: Rich Domain Entity](#6-canonical-example-rich-domain-entity)
+- [7. Java Record Value Objects, Typed Aggregate IDs & State VOs](#7-java-record-value-objects-typed-aggregate-ids--state-vos)
+- [8. Sealed Hierarchies, Null Object & Extension Objects (ISP)](#8-sealed-hierarchies-null-object--extension-objects-isp)
+- [9. Application Service vs. Domain Service vs. Factory](#9-application-service-vs-domain-service-vs-factory)
+- [10. Explicit Domain Exceptions & Try/Catch Extraction](#10-explicit-domain-exceptions--trycatch-extraction)
 
 ---
 
@@ -229,4 +233,116 @@ public class Cliente {
         return Collections.unmodifiableList(contratacoes);
     }
 }
+```
+
+---
+
+## 7. Java Record Value Objects, Typed Aggregate IDs & State VOs
+
+### Value Objects with Java `record`
+Use Java `record`s for immutable Value Objects with structural `equals`/`hashCode` and compact-constructor invariant validation. Note that record constructors cannot throw checked exceptions—when checked exceptions are required, expose a **static factory method** (`create(...)` / `of(...)`) with a private or guarded constructor.
+
+```java
+@Embeddable
+public record Email(String endereco) {
+    public Email {
+        if (endereco == null || !endereco.contains("@")) {
+            throw new IllegalArgumentException("Endereço de email inválido: " + endereco);
+        }
+    }
+}
+
+@Embeddable
+public record Periodo(LocalDate inicio, LocalDate fim) {
+    public Periodo {
+        Objects.requireNonNull(inicio, "Início é obrigatório");
+        Objects.requireNonNull(fim, "Fim é obrigatório");
+        if (fim.isBefore(inicio)) {
+            throw new IllegalArgumentException("Fim não pode anteceder início");
+        }
+    }
+
+    public boolean contem(LocalDate data) {
+        return !data.isBefore(this.inicio) && !data.isAfter(this.fim);
+    }
+}
+```
+
+### Typed Aggregate IDs (Cross-Aggregate References)
+Never hold direct entity object-graph references across Aggregate boundaries, and never use interchangeable raw `UUID`s for distinct Aggregates:
+```java
+@Embeddable
+public record ClienteId(UUID id) {
+    public ClienteId {
+        Objects.requireNonNull(id, "ClienteId não pode ser nulo");
+    }
+}
+
+@Embeddable
+public record PacoteId(UUID id) {
+    public PacoteId {
+        Objects.requireNonNull(id, "PacoteId não pode ser nulo");
+    }
+}
+```
+
+### Immutable State VOs (Anti-DTO Hell)
+Expose an immutable `State` VO snapshot from Aggregate Roots (`cliente.state()`) so mappers, template renderers, and event builders read consistent data without proliferating dozens of near-identical internal DTOs or leaking mutable entity references.
+
+```java
+public record ClienteState(ClienteId id, String nome, Email email, LocalDate dataNascimento) {}
+```
+
+---
+
+## 8. Sealed Hierarchies, Null Object & Extension Objects (ISP)
+
+### Sealed Interfaces & Null Object
+Use Java 17+ `sealed interface` + `permits` so the compiler verifies exhaustive handling and prevents unregistered polymorphic subtypes. Pair with the **Null Object** pattern (`SemDesconto`) to eliminate repetitive null checks:
+
+```java
+public sealed interface Desconto permits DescontoFixo, DescontoLote, SemDesconto {
+    MonetaryAmount calcular(MonetaryAmount precoBase, ContextoCalculoDesconto contexto);
+}
+
+public record SemDesconto() implements Desconto {
+    @Override
+    public MonetaryAmount calcular(MonetaryAmount precoBase, ContextoCalculoDesconto contexto) {
+        return Money.zero(precoBase.getCurrency());
+    }
+}
+```
+
+### Context & Extension Objects (Interface Segregation) + Provider
+When policy variants need optional external lookups (e.g., purchase history), do not bloat a single `Context` interface into a God Object and do not inject Spring repositories into domain VOs. Split capabilities into focused **Extension Interfaces** (ISP) backed by a **Provider** passed through the context:
+
+```java
+public interface HistoricoContratacoesExtension {
+    int countContratacoesElegiveis(ClienteId clienteId, PacoteId pacoteId, LocalDate desde);
+}
+
+public interface ContextoCalculoDesconto {
+    LocalDate dataCompra();
+    Optional<HistoricoContratacoesExtension> historicoExtension();
+}
+```
+
+---
+
+## 9. Application Service vs. Domain Service vs. Factory
+
+| Component | Package | Responsibility | Anti-Pattern to Avoid |
+| :--- | :--- | :--- | :--- |
+| **Application Service** | `application.service` | Orchestrates use-case flow, `@Transactional`, loads/saves Aggregate Roots, calls outbound Ports | Embedding domain calculations/invariants directly |
+| **Domain Service** | `domain.service` | Stateless pure domain rules spanning multiple Aggregates (`CalculadoraDesconto`) | Calling email/HTTP/external adapters |
+| **Factory** | `domain.factory` | Encapsulates complex creation-time logic & multi-aggregate invariants when creating an Aggregate | Mixing post-creation orchestration into factories |
+
+---
+
+## 10. Explicit Domain Exceptions & Try/Catch Extraction
+
+1. **Extract `try/catch` blocks** from orchestration methods so happy path, error translation, and workflow stay separated:
+   - `processarPagamento(...)` (error wrapper with `try/catch`) → calls `doProcessarPagamento(...)` (clean action).
+2. **Model domain-meaningful failures explicitly** in the Ubiquitous Language (`PacoteIndisponivelException`, `FalhaCobrancaException`)—prefer checked or explicitly typed domain exceptions over generic `RuntimeException`s.
+3. **NEVER parse exception message strings** (`ex.getMessage().contains(...)`) to decide control flow or HTTP status codes. Map by explicit exception class/type.
 ```

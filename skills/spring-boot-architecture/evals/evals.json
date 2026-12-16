@@ -23,7 +23,7 @@
       "id": 2,
       "name": "archunit-layered-governance",
       "prompt": "Preciso configurar testes de governança arquitetural com ArchUnit para o projeto Spring Boot 3 no pacote br.com.empresa.rental. Garanta que controllers nunca acessem repositories diretamente, que camadas inferiores não dependam de camadas superiores, que não haja injeção de campo (@Autowired em atributos privados), e que as convenções de sufixo *Controller e *Service sejam respeitadas.",
-      "expected_output": "Classe ApplicationArchUnitTest completa com regras ArchUnit layeredArchitecture, noClasses().resideInAPackage(..controller..).should().dependOnClassesThat().resideInAPackage(..repository..), e checagens de injeção de dependência e sufixos.",
+      "expected_output": "Classe ApplicationArchUnitTest completa com regras ArchUnit layeredArchitecture/onionArchitecture, noClasses().resideInAPackage(..controller..).should().dependOnClassesThat().resideInAnyPackage(..repository..), e checagens de injeção de dependência e sufixos.",
       "files": [],
       "assertions": [
         {
@@ -34,6 +34,27 @@
         },
         {
           "text": "Rule or guidelines require constructor injection with final fields instead of field injection"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "spring-modulith-onion-acl-governance",
+      "prompt": "Estamos evoluindo um monólito Spring Boot 3 para Monólito Modular com Spring Modulith e Onion Architecture no pacote br.com.empresa.agencia. Precisamos: (1) separar o Application Service de contratação do Domain Service de cálculo de descontos; (2) substituir referências diretas de objeto e UUIDs soltos entre Pacote e Cliente por Typed ID Value Objects em Java records; (3) isolar o SDK do Stripe atrás de uma Port e Adapter (ACL); e (4) adicionar regras no ArchUnit proibindo parsear ex.getMessage() nos controllers/services e garantindo a verificação do Spring Modulith.",
+      "expected_output": "Estrutura Onion/Spring Modulith com domain/application/infrastructure, Typed ID records (ClienteId, PacoteId), Application Service separado de Domain Service, Port + Stripe ACL Adapter com constructor injection, e testes ArchUnit + ApplicationModules.verify() proibindo Throwable.getMessage() e vazamento do SDK Stripe.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Separates Application Service (use-case orchestration) from stateless Domain Service inside Onion/Hexagonal module packages"
+        },
+        {
+          "text": "Uses immutable Java record Typed ID Value Objects (e.g., ClienteId, PacoteId) instead of raw UUIDs or cross-aggregate entity pointers"
+        },
+        {
+          "text": "Isolates third-party Stripe SDK behind an outbound Port and ACL Adapter in infrastructure"
+        },
+        {
+          "text": "Includes ArchUnit rules forbidding Throwable.getMessage() parsing and Spring Modulith boundary verification"
         }
       ]
     }
