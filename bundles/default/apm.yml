@@ -1,5 +1,5 @@
 name: default
-version: 0.1.0
+version: 0.2.0
 description: Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, semver-changelog, and software-design-techniques
 author: Caio Coelho Chaves
 license: MIT

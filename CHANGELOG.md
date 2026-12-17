@@ -8,10 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Adicionar skill agnóstica de linguagem `software-design-techniques` (ESW-009: Clean Code, DDD Estratégico e Tático, governança de APIs/schemas, padrões de projeto e arquitetura evolutiva) ao bundle `default`
 
 ### Changed
-- Evoluir as 4 skills do bundle `spring-boot` (`spring-boot-architecture`, `spring-boot-persistence`, `spring-boot-api-resilience` e `spring-boot-testing`) para alinhar com ESW-009 (Spring Modulith, Onion/Hexagonal, Tactical DDD, OpenAPI Delegate, MapStruct, Transactional Outbox, Envers, Toxiproxy, Mailpit e Pact)
 
 ### Deprecated
 
@@ -20,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 ### Security
+
+## [0.2.0] - 2026-12-16
+
+### Added
+- Adicionar skill agnóstica de linguagem `software-design-techniques` (ESW-009: Clean Code, DDD Estratégico e Tático, governança de APIs/schemas, padrões de projeto e arquitetura evolutiva) ao bundle `default`
+
+### Changed
+- Evoluir as 4 skills do bundle `spring-boot` (`spring-boot-architecture`, `spring-boot-persistence`, `spring-boot-api-resilience` e `spring-boot-testing`) para alinhar com ESW-009 (Spring Modulith, Onion/Hexagonal, Tactical DDD, OpenAPI Delegate, MapStruct, Transactional Outbox, Envers, Toxiproxy, Mailpit e Pact)
 
 ## [0.1.0] - 2026-12-09
 
@@ -61,5 +67,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Implementar bloqueio estrito na CLI linear_api.py impedindo transições automatizadas para o estado Done, reservando o fechamento exclusivamente para desenvolvedores humanos após merge do PR (FAL-58)
 
-[Unreleased]: https://github.com/CaioCoelhoChaves/fk_apm/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/CaioCoelhoChaves/fk_apm/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/CaioCoelhoChaves/fk_apm/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/CaioCoelhoChaves/fk_apm/releases/tag/v0.1.0

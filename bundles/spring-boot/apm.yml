@@ -1,5 +1,5 @@
 name: spring-boot
-version: 0.1.0
+version: 0.2.0
 description: Complete enterprise Spring Boot 3.x development bundle containing Modular Monolith/DDD architecture, persistence, Contract-First API/Outbox resilience, and testing skills
 author: Caio Coelho Chaves
 license: MIT

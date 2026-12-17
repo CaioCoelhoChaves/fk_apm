@@ -1,5 +1,5 @@
 name: fk_apm
-version: 0.1.0
+version: 0.2.0
 description: Central APM repository for shared Flutter, Dart, and FK ecosystem AI agent skills and dependencies
 author: Caio Coelho Chaves
 license: MIT
@@ -45,95 +45,95 @@ marketplace:
     - name: default
       description: Default essential skill bundle containing skill-creator, skill-bundle-manager, git-workflow, semver-changelog, and software-design-techniques
       source: ./bundles/default
-      version: 0.1.0
+      version: 0.2.0
 
     - name: linear-workflow
       description: Standalone Linear & Spec Kit workflow bundle containing linear-workflow and the Linear MCP server
       source: ./bundles/linear-workflow
-      version: 0.1.0
+      version: 0.2.0
 
     - name: git-workflow
       description: Gitflow branching workflow and Conventional Commits 1.0.0 enforcement using GitHub CLI (gh) for PRs and git for commits
       source: ./skills/git-workflow
-      version: 0.1.0
+      version: 0.2.0
 
     - name: linear-workflow-skill
       description: Official github/spec-kit (/speckit-*) Spec-Driven Development coupled with Linear issue tracking, dialogue-driven direct execution with mandatory chat Pre-Render (/speckit-specify, /speckit-plan, /speckit-tasks), batch 3-Stage Consent Gate (/speckit-taskstoissues), autonomous implementation (/speckit-implement) and PR review convergence (/speckit-converge), and Markdown sanitization
       source: ./skills/linear-workflow
-      version: 0.1.0
+      version: 0.2.0
 
     - name: semver-changelog
       description: Automated Keep a Changelog 1.1.0 and Semantic Versioning 2.0.0 management across software lifecycles (Antigravity, OpenCode, Claude Code)
       source: ./skills/semver-changelog
-      version: 0.1.0
+      version: 0.2.0
 
     - name: skill-bundle-manager
       description: Add, register, and configure new AI skills and bundles in the fk_apm repository according to project standards
       source: ./skills/skill-bundle-manager
-      version: 0.1.0
+      version: 0.2.0
 
     - name: skill-creator
       description: Create new skills, modify and improve existing skills, and measure skill performance
       source: ./skills/skill-creator
-      version: 0.1.0
+      version: 0.2.0
 
     - name: software-design-techniques
       description: Language-agnostic pragmatic software design, Clean Code, Strategic & Tactical DDD, API/schema governance, and evolutionary architecture
       source: ./skills/software-design-techniques
-      version: 0.1.0
+      version: 0.2.0
 
     - name: flutter
       description: Complete Flutter development bundle containing widgets, navigation, testing, accessibility, and internationalization skills
       source: ./bundles/flutter
-      version: 0.1.0
+      version: 0.2.0
 
     - name: flutter-widgets
       description: Best practices and architecture for creating, editing, and organizing Flutter widgets in FK projects
       source: ./skills/flutter-widgets
-      version: 0.1.0
+      version: 0.2.0
 
     - name: flutter-navigation
       description: Routing and navigation best practices for Flutter applications using GoRouter
       source: ./skills/flutter-navigation
-      version: 0.1.0
+      version: 0.2.0
 
     - name: flutter-testing
       description: Testing best practices for Dart and Flutter projects (unit, widget, golden tests)
       source: ./skills/flutter-testing
-      version: 0.1.0
+      version: 0.2.0
 
     - name: flutter-accessibility
       description: Flutter accessibility auditing and remediation across WCAG 2.1 conformance levels (A, AA, AAA)
       source: ./skills/flutter-accessibility
-      version: 0.1.0
+      version: 0.2.0
 
     - name: flutter-internationalization
       description: Flutter internationalization (i18n) and localization (l10n) best practices with ARB files
       source: ./skills/flutter-internationalization
-      version: 0.1.0
+      version: 0.2.0
 
     - name: spring-boot
       description: Complete enterprise Spring Boot 3.x development bundle containing Modular Monolith/DDD architecture, persistence, Contract-First API/Outbox resilience, and testing skills
       source: ./bundles/spring-boot
-      version: 0.1.0
+      version: 0.2.0
 
     - name: spring-boot-architecture
       description: Spring Modulith, Onion/Hexagonal architecture, Tactical DDD (record VOs, Typed IDs, State VOs, sealed types, ACL), constructor injection, and ArchUnit/jMolecules governance
       source: ./skills/spring-boot-architecture
-      version: 0.1.0
+      version: 0.2.0
 
     - name: spring-boot-persistence
       description: High-performance JPA/Hibernate 6 persistence, ULID keys, two-phase pagination, @Embeddable VOs & AttributeConverters, Envers temporal CQRS, L2 caching, @DomainEvents, and Liquibase
       source: ./skills/spring-boot-persistence
-      version: 0.1.0
+      version: 0.2.0
 
     - name: spring-boot-api-resilience
       description: Contract-First REST (OpenAPI Generator Delegate), MapStruct, RFC 7807 Problem Details, X-Idempotency-Id, Sagas/Watchdog, AsyncAPI, and Spring Modulith Transactional Outbox
       source: ./skills/spring-boot-api-resilience
-      version: 0.1.0
+      version: 0.2.0
 
     - name: spring-boot-testing
       description: Testing pyramid, POJO domain tests, @WebMvcTest/@DataJpaTest, @ApplicationModuleTest, Testcontainers, Toxiproxy fault injection, Mailpit, Pact contract tests, and Actuator
       source: ./skills/spring-boot-testing
-      version: 0.1.0
+      version: 0.2.0
 
